@@ -5,33 +5,82 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:ignore="MissingClass">
+    android:background="@color/meditation_green">
 
     <ImageView
+        android:id="@+id/onboarding_bg"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="centerCrop"
-        android:src="@drawable/onboarding_bg" />
+        android:src="@drawable/onboarding_bg"
+        tools:ignore="ContentDescription" />
+
+    <ImageView
+        android:id="@+id/logo_icon"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:src="@drawable/logo"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.3"
+        tools:ignore="ContentDescription" />
+
+    <TextView
+        android:id="@+id/tv_welcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ПРИВЕТ"
+        android:textColor="@color/white"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/alegreya"
+        app:layout_constraintTop_toBottomOf="@id/logo_icon"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:id="@+id/tv_description"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Наслаждайтесь отборными медитациями для сна и расслабления"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:gravity="center"
+        android:fontFamily="@font/alegreya"
+        android:layout_marginHorizontal="40dp"
+        app:layout_constraintTop_toBottomOf="@id/tv_welcome"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="10dp"
+        tools:ignore="HardcodedText" />
 
     <Button
         android:id="@+id/btn_login"
         android:layout_width="match_parent"
         android:layout_height="60dp"
         android:layout_marginHorizontal="30dp"
-        android:layout_marginBottom="20dp"
-        android:text="Sign In"
+        android:layout_marginBottom="16dp"
+        android:text="Войти в аккаунт"
         android:backgroundTint="@color/meditation_green"
-        app:layout_constraintBottom_toTopOf="@id/btn_register" />
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toTopOf="@id/btn_register"
+        tools:ignore="HardcodedText" />
 
     <TextView
         android:id="@+id/btn_register"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Still don't have an account? Sign up"
+        android:text="Еще нет аккаунта? Зарегистрироваться"
         android:textColor="@color/white"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginBottom="40dp" />
+        android:layout_marginBottom="40dp"
+        tools:ignore="HardcodedText" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
