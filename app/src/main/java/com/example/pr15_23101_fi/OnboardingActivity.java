@@ -4,27 +4,29 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class OnboardingActivity extends AppCompatActivity {
+
+    private Button btnLogin;
+    private TextView tvRegister;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().hide();
-        }
         setContentView(R.layout.activity_onboarding);
 
-        Button btnLogin = findViewById(R.id.btn_login);
-        TextView btnRegister = findViewById(R.id.btn_register);
+        btnLogin = findViewById(R.id.btn_onboarding_login);
+        tvRegister = findViewById(R.id.tv_onboarding_register);
 
         btnLogin.setOnClickListener(v -> {
             Intent intent = new Intent(OnboardingActivity.this, LoginActivity.class);
             startActivity(intent);
         });
-
-        btnRegister.setOnClickListener(v -> {
-            Intent intent = new Intent(OnboardingActivity.this, MainActivity.class);
+        
+        tvRegister.setOnClickListener(v -> {
+            Intent intent = new Intent(OnboardingActivity.this, RegisterActivity.class);
             startActivity(intent);
         });
     }
