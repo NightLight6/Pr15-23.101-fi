@@ -1,5 +1,6 @@
 package com.example.pr15_23101_fi;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
@@ -74,8 +75,18 @@ public class ProfileActivity extends AppCompatActivity {
         tvLogout.setOnClickListener(v -> logout());
 
         findViewById(R.id.iv_nav_home).setOnClickListener(v -> {
-            startActivity(new Intent(ProfileActivity.this, MainActivity.class));
+            Intent intent = new Intent(ProfileActivity.this, MainActivity.class);
+            startActivity(intent);
             finish();
+        });
+
+        findViewById(R.id.iv_nav_feelings).setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, ListenActivity.class);
+            startActivity(intent);
+        });
+
+        findViewById(R.id.iv_nav_profile).setOnClickListener(v -> {
+            Toast.makeText(this, "Вы в профиле", Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -87,6 +98,7 @@ public class ProfileActivity extends AppCompatActivity {
         ivAvatar.setImageResource(R.drawable.default_avatar);
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     private void loadSavedPhotos() {
         File photosDir = new File(getFilesDir(), PHOTOS_DIR);
         if (photosDir.exists()) {
@@ -125,6 +137,7 @@ public class ProfileActivity extends AppCompatActivity {
         }
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     private void savePhotoToInternalStorage(Bitmap bitmap) throws IOException {
         File photosDir = new File(getFilesDir(), PHOTOS_DIR);
         if (!photosDir.exists()) {

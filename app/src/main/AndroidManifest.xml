@@ -7,7 +7,8 @@
 
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"
+        tools:ignore="PhotoAndVideoPolicy,SelectedPhotoAccess" />
 
 
     <application
@@ -58,6 +59,21 @@
 
         <activity
             android:name=".PhotoActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Pr1523101fi" />
+
+        <activity
+            android:name=".MenuActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Pr1523101fi" />
+
+        <activity
+            android:name=".ListenActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Pr1523101fi" />
+
+        <activity
+            android:name=".SettingsActivity"
             android:exported="false"
             android:theme="@style/Theme.Pr1523101fi" />
 

@@ -110,8 +110,16 @@
     </androidx.core.widget.NestedScrollView>
 
     <LinearLayout android:id="@+id/bottom_navigation" android:layout_width="match_parent" android:layout_height="70dp" android:background="#2C3E3A" android:orientation="horizontal" android:gravity="center" app:layout_constraintBottom_toBottomOf="parent">
-        <ImageView android:id="@+id/iv_nav_home" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:src="@drawable/ic_home_active" app:tint="#FFFFFF"
+
+        <ImageView
+            android:id="@+id/iv_nav_home"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_home_active"
+            app:tint="#FFFFFF"
             tools:ignore="ContentDescription" />
+
         <ImageView android:id="@+id/iv_nav_feelings" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:src="@drawable/ic_feelings" app:tint="#7C9A92"
             tools:ignore="ContentDescription" />
 

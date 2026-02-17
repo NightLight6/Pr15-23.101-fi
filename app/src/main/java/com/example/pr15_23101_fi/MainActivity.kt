@@ -90,13 +90,21 @@ class MainActivity : AppCompatActivity() {
         }
 
         ivNavFeelings.setOnClickListener {
-            Toast.makeText(this, getString(R.string.feelings_screen), Toast.LENGTH_SHORT).show()
             Log.d(TAG, "Feelings tab clicked")
+            // Переход на экран Прослушивания
+            val intent = Intent(this@MainActivity, ListenActivity::class.java)
+            startActivity(intent)
         }
 
         ivNavProfile.setOnClickListener {
             Log.d(TAG, "Profile tab clicked")
             val intent = Intent(this@MainActivity, ProfileActivity::class.java)
+            startActivity(intent)
+        }
+
+        findViewById<ImageView>(R.id.iv_menu)?.setOnClickListener {
+            Log.d(TAG, "Menu button clicked")
+            val intent = Intent(this@MainActivity, MenuActivity::class.java)
             startActivity(intent)
         }
     }
@@ -176,5 +184,17 @@ class MainActivity : AppCompatActivity() {
         feelingList.add(FeelingItem(getString(R.string.focused), R.drawable.ic_focused))
         feelingList.add(FeelingItem(getString(R.string.inspired), R.drawable.ic_inspired))
         feelingAdapter.notifyDataSetChanged()
+    }
+    fun onFailure(call: Call<ApiResponse<FeelingItem>>, t: Throwable) {
+        Log.e(TAG, "Network error: ${t.message}")
+
+        val errorMessage = if (t.message?.contains("Unable to resolve host") == true) {
+            "Нет подключения к интернету или сервер недоступен"
+        } else {
+            "Ошибка сети: ${t.message}"
+        }
+
+        Toast.makeText(this@MainActivity, errorMessage, Toast.LENGTH_LONG).show()
+        loadTestFeelings()
     }
 }
