@@ -17,8 +17,8 @@ import java.util.List;
 
 public class FeelingAdapter extends RecyclerView.Adapter<FeelingAdapter.FeelingViewHolder> {
 
-    private List<FeelingItem> feelingList;
-    private Context context;
+    private final List<FeelingItem> feelingList;
+    private final Context context;
     private OnFeelingClickListener listener;
     private int selectedPosition = -1;
 
@@ -67,7 +67,6 @@ public class FeelingAdapter extends RecyclerView.Adapter<FeelingAdapter.FeelingV
             }
             notifyItemChanged(position);
 
-            // Уведомляем слушателя
             if (listener != null) {
                 listener.onFeelingClick(item, position);
             }
@@ -89,7 +88,7 @@ public class FeelingAdapter extends RecyclerView.Adapter<FeelingAdapter.FeelingV
         }
     }
 
-    static class FeelingViewHolder extends RecyclerView.ViewHolder {
+    public static class FeelingViewHolder extends RecyclerView.ViewHolder {
         CardView cardFeeling;
         ImageView ivIcon;
         TextView tvTitle;
